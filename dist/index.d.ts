@@ -119,35 +119,45 @@ interface Permissions$1 {
 	othersExec: boolean;
 }
 export type PermissionsMode = "ADD" | "REPLACE" | "REMOVE";
-declare function createDirectory(path: string): Promise<void>;
-declare function remove(path: string): Promise<void>;
-declare function writeFile(path: string, data: string): Promise<void>;
-declare function appendFile(path: string, data: string): Promise<void>;
-declare function writeBinaryFile(path: string, data: ArrayBuffer): Promise<void>;
-declare function appendBinaryFile(path: string, data: ArrayBuffer): Promise<void>;
+export type ErrorCode = "NE_FS_ACSFAIL" | "NE_FS_CHMDERR" | "NE_FS_CHWNERR" | "NE_FS_COPYERR" | "NE_FS_COPYFER" | "NE_FS_DIRCRER" | "NE_FS_FILOPER" | "NE_FS_FILRDER" | "NE_FS_FILRMER" | "NE_FS_FILWRER" | "NE_FS_MOVEERR" | "NE_FS_MOVEFER" | "NE_FS_NOPATHE" | "NE_FS_NOTADIR" | "NE_FS_NOWATID" | "NE_FS_REMVERR" | "NE_FS_RMDIRER" | "NE_FS_UNLCWAT" | "NE_FS_UNLSTPR" | "NE_FS_UNLTFOP" | "NE_FS_UNLTOUP" | "NE_OS_INVKNPT" | "NE_OS_INVMSGA" | "NE_OS_INVNOTA" | "NE_OS_TRAYIER" | "NE_OS_UNLTOUP" | "NE_OS_UNLTRAS" | "NE_OS_UNLTOUV" | "NE_ST_INVSTKY" | "NE_ST_NOSTDIR" | "NE_ST_NOSTKEX" | "NE_ST_STKEYRE" | "NE_ST_STKEYWE" | "NE_RT_APIPRME" | "NE_RT_INVTOKN" | "NE_RT_NATNTIM" | "NE_RT_NATPRME" | "NE_RT_NATRTER" | "NE_CL_NSEROFF" | "NE_EX_EXTNOTC" | "NE_UP_CUPDERR" | "NE_UP_CUPDMER" | "NE_UP_UPDINER" | "NE_UP_UPDNOUF" | "NE_CO_UNLTOMG" | "NE_CO_UNLTONI" | "NE_CO_UNLTOSC" | "NE_CO_UNLTOSK" | "NE_CO_UNLTODI" | "NE_WI_UNBSWSR" | "NE_RS_DIREXTF" | "NE_RS_FILEXTF" | "NE_RS_NOPATHE" | "NE_RS_TREEGER" | "NE_RS_UNBLDRE" | "NE_SR_MPINUSE" | "NE_SR_NOMTPTH" | "NE_SR_UNBPARS" | "NE_SR_UNBSEND" | "NE_NW_SSLCONN" | "NE_NW_SSLLOAD" | "NE_NW_SSLVERI" | "NE_NW_SSLHOST" | "NE_NW_HTTPERR" | "NE_CF_UNBLDCF" | "NE_CF_UNBLWCF" | "NE_CF_UNBPRCF" | "NE_CF_UNSUPMD";
+interface Error$1 {
+	code: ErrorCode;
+	message: string;
+}
+/** Standard response envelope of native methods that have no returnValue */
+export interface SuccessResponse {
+	success: boolean;
+	message?: string;
+}
+declare function createDirectory(path: string): Promise<SuccessResponse>;
+declare function remove(path: string): Promise<SuccessResponse>;
+declare function writeFile(path: string, data: string): Promise<SuccessResponse>;
+declare function appendFile(path: string, data: string): Promise<SuccessResponse>;
+declare function writeBinaryFile(path: string, data: ArrayBuffer): Promise<SuccessResponse>;
+declare function appendBinaryFile(path: string, data: ArrayBuffer): Promise<SuccessResponse>;
 declare function readFile(path: string, options?: FileReaderOptions): Promise<string>;
 declare function readBinaryFile(path: string, options?: FileReaderOptions): Promise<ArrayBuffer>;
 declare function openFile(path: string): Promise<number>;
 declare function createWatcher(path: string): Promise<number>;
 declare function removeWatcher(id: number): Promise<number>;
 declare function getWatchers(): Promise<Watcher[]>;
-declare function updateOpenedFile(id: number, event: string, data?: any): Promise<void>;
+declare function updateOpenedFile(id: number, event: string, data?: any): Promise<SuccessResponse>;
 declare function getOpenedFileInfo(id: number): Promise<OpenedFile>;
 declare function readDirectory(path: string, options?: DirectoryReaderOptions): Promise<DirectoryEntry[]>;
-declare function copy(source: string, destination: string, options?: CopyOptions): Promise<void>;
-declare function move(source: string, destination: string): Promise<void>;
+declare function copy(source: string, destination: string, options?: CopyOptions): Promise<SuccessResponse>;
+declare function move(source: string, destination: string): Promise<SuccessResponse>;
 declare function getStats(path: string): Promise<Stats>;
 declare function getAbsolutePath(path: string): Promise<string>;
 declare function getRelativePath(path: string, base?: string): Promise<string>;
 declare function getPathParts(path: string): Promise<PathParts>;
 declare function getPermissions(path: string): Promise<Permissions$1>;
-declare function setPermissions(path: string, permissions: Permissions$1, mode: PermissionsMode): Promise<void>;
+declare function setPermissions(path: string, permissions: Permissions$1, mode: PermissionsMode): Promise<number>;
 declare function getJoinedPath(...paths: string[]): Promise<string>;
 declare function getNormalizedPath(path: string): Promise<string>;
 declare function getUnnormalizedPath(path: string): Promise<string>;
-declare function access(path: string, mode?: number): Promise<string>;
-declare function chmod(path: string, mode: number): Promise<string>;
-declare function chown(path: string, uid: number, gid: number): Promise<string>;
+declare function access(path: string, mode?: number): Promise<SuccessResponse>;
+declare function chmod(path: string, mode: number): Promise<SuccessResponse>;
+declare function chown(path: string, uid: number, gid: number): Promise<SuccessResponse>;
 export interface ExecCommandOptions {
 	stdIn?: string;
 	background?: boolean;
@@ -207,20 +217,20 @@ export interface LocaleInfo {
 export type KnownPath = "config" | "data" | "cache" | "documents" | "pictures" | "music" | "video" | "downloads" | "saveGames1" | "saveGames2" | "temp" | "desktop" | "home";
 declare function execCommand(command: string, options?: ExecCommandOptions): Promise<ExecCommandResult>;
 declare function spawnProcess(command: string, options?: SpawnedProcessOptions): Promise<SpawnedProcess>;
-declare function updateSpawnedProcess(id: number, event: string, data?: any): Promise<void>;
+declare function updateSpawnedProcess(id: number, event: string, data?: any): Promise<SuccessResponse>;
 declare function getSpawnedProcesses(): Promise<SpawnedProcess[]>;
 declare function getEnv(key: string): Promise<string>;
-declare function setEnv(key: string, value: string): Promise<string>;
+declare function setEnv(key: string, value: string): Promise<SuccessResponse>;
 declare function getEnvs(): Promise<Envs>;
 declare function showOpenDialog(title?: string, options?: OpenDialogOptions): Promise<string[]>;
 declare function showFolderDialog(title?: string, options?: FolderDialogOptions): Promise<string>;
 declare function showSaveDialog(title?: string, options?: SaveDialogOptions): Promise<string>;
-declare function showNotification(title: string, content: string, icon?: Icon): Promise<void>;
+declare function showNotification(title: string, content: string, icon?: Icon): Promise<SuccessResponse>;
 declare function showMessageBox(title: string, content: string, choice?: MessageBoxChoice, icon?: Icon): Promise<string>;
-declare function setTray(options: TrayOptions): Promise<void>;
-declare function open$1(url: string): Promise<void>;
+declare function setTray(options: TrayOptions): Promise<SuccessResponse>;
+declare function open$1(url: string): Promise<SuccessResponse>;
 declare function getPath(name: KnownPath): Promise<string>;
-declare function trashItem(path: string): Promise<string>;
+declare function trashItem(path: string): Promise<SuccessResponse>;
 declare function getLocaleInfo(): Promise<LocaleInfo>;
 export interface MemoryInfo {
 	physical: {
@@ -292,17 +302,17 @@ declare function getDisplays(): Promise<Display[]>;
 declare function getDisks(): Promise<Disk[]>;
 declare function getHostname(): Promise<string>;
 declare function getMousePosition(): Promise<MousePosition>;
-declare function setMousePosition(x: number, y: number): Promise<void>;
-declare function setMouseGrabbing(grabbing: boolean): Promise<void>;
-declare function sendKey(key: number, state: SendKeyState): Promise<void>;
+declare function setMousePosition(x: number, y: number): Promise<SuccessResponse>;
+declare function setMouseGrabbing(grabbing: boolean): Promise<SuccessResponse>;
+declare function sendKey(key: number, state: SendKeyState): Promise<SuccessResponse>;
 declare function getNetworkInterfaces(): Promise<NetworkInterfaceInfo>;
 declare function getMachineId(): Promise<string>;
-declare function setData(key: string, data?: string | null): Promise<void>;
+declare function setData(key: string, data?: string | null): Promise<SuccessResponse>;
 declare function getData(key: string): Promise<string>;
-declare function removeData(key: string): Promise<void>;
+declare function removeData(key: string): Promise<SuccessResponse>;
 declare function getKeys(): Promise<string[]>;
-declare function clear(): Promise<void>;
-declare function log(message: string, type?: LoggerType): Promise<void>;
+declare function clear(): Promise<SuccessResponse>;
+declare function log(message: string, type?: LoggerType): Promise<SuccessResponse>;
 export interface OpenActionOptions {
 	url: string;
 }
@@ -313,10 +323,10 @@ declare function exit(code?: number): Promise<void>;
 declare function killProcess(): Promise<void>;
 declare function restartProcess(options?: RestartOptions): Promise<void>;
 declare function getConfig(): Promise<any>;
-declare function broadcast(event: string, data?: any): Promise<void>;
+declare function broadcast(event: string, data?: any): Promise<SuccessResponse>;
 declare function readProcessInput(readAll?: boolean): Promise<string>;
-declare function writeProcessOutput(data: string): Promise<void>;
-declare function writeProcessError(data: string): Promise<void>;
+declare function writeProcessOutput(data: string): Promise<SuccessResponse>;
+declare function writeProcessError(data: string): Promise<SuccessResponse>;
 declare function getProcessId(): Promise<number>;
 export interface WindowOptions extends WindowSizeOptions, WindowPosOptions {
 	title?: string;
@@ -361,26 +371,26 @@ export interface WindowMenuItem {
 	isChecked?: boolean;
 	menuItems?: WindowMenuItem[];
 }
-declare function setTitle(title: string): Promise<void>;
+declare function setTitle(title: string): Promise<SuccessResponse>;
 declare function getTitle(): Promise<string>;
-declare function maximize(): Promise<void>;
-declare function unmaximize(): Promise<void>;
+declare function maximize(): Promise<SuccessResponse>;
+declare function unmaximize(): Promise<SuccessResponse>;
 declare function isMaximized(): Promise<boolean>;
-declare function minimize(): Promise<void>;
-declare function unminimize(): Promise<void>;
+declare function minimize(): Promise<SuccessResponse>;
+declare function unminimize(): Promise<SuccessResponse>;
 declare function isMinimized(): Promise<boolean>;
-declare function setFullScreen(): Promise<void>;
-declare function exitFullScreen(): Promise<void>;
+declare function setFullScreen(): Promise<SuccessResponse>;
+declare function exitFullScreen(): Promise<SuccessResponse>;
 declare function isFullScreen(): Promise<boolean>;
-declare function show(): Promise<void>;
-declare function hide(): Promise<void>;
+declare function show(): Promise<SuccessResponse>;
+declare function hide(): Promise<SuccessResponse>;
 declare function isVisible(): Promise<boolean>;
-declare function focus$1(): Promise<void>;
-declare function setIcon(icon: string): Promise<void>;
-declare function setBadge(count: number): Promise<void>;
-declare function move$1(x: number, y: number): Promise<void>;
-declare function center(): Promise<void>;
-declare function beginDrag(screenX?: number, screenY?: number): Promise<void>;
+declare function focus$1(): Promise<SuccessResponse>;
+declare function setIcon(icon: string): Promise<SuccessResponse>;
+declare function setBadge(count: number): Promise<SuccessResponse>;
+declare function move$1(x: number, y: number): Promise<SuccessResponse>;
+declare function center(): Promise<SuccessResponse>;
+declare function beginDrag(screenX?: number, screenY?: number): Promise<SuccessResponse>;
 declare function setDraggableRegion(DOMElementOrId: string | HTMLElement, options?: {
 	exclude?: Array<string | HTMLElement>;
 }): Promise<{
@@ -396,15 +406,15 @@ declare function unsetDraggableRegion(DOMElementOrId: string | HTMLElement): Pro
 	success: true;
 	message: string;
 }>;
-declare function setSize(options: WindowSizeOptions): Promise<void>;
+declare function setSize(options: WindowSizeOptions): Promise<SuccessResponse>;
 declare function getSize(): Promise<WindowSizeOptions>;
 declare function getPosition(): Promise<WindowPosOptions>;
-declare function setAlwaysOnTop(onTop: boolean): Promise<void>;
-declare function setBorderless(borderless: boolean): Promise<void>;
+declare function setAlwaysOnTop(onTop: boolean): Promise<SuccessResponse>;
+declare function setBorderless(borderless: boolean): Promise<SuccessResponse>;
 declare function create(url: string, options?: WindowOptions): Promise<void>;
-declare function snapshot(path: string): Promise<void>;
-declare function setMainMenu(options: WindowMenu): Promise<void>;
-declare function print$1(): Promise<void>;
+declare function snapshot(path: string): Promise<SuccessResponse>;
+declare function setMainMenu(options: WindowMenu): Promise<SuccessResponse>;
+declare function print$1(): Promise<SuccessResponse>;
 interface Response$1 {
 	success: boolean;
 	message: string;
@@ -413,13 +423,13 @@ export type Builtin = "ready" | "trayMenuItemClicked" | "windowClose" | "windowF
 declare function on(event: string, handler: (ev: CustomEvent) => void): Promise<Response$1>;
 declare function off(event: string, handler: (ev: CustomEvent) => void): Promise<Response$1>;
 declare function dispatch(event: string, data?: any): Promise<Response$1>;
-declare function broadcast$1(event: string, data?: any): Promise<void>;
+declare function broadcast$1(event: string, data?: any): Promise<SuccessResponse>;
 export interface ExtensionStats {
 	loaded: string[];
 	connected: string[];
 }
-declare function dispatch$1(extensionId: string, event: string, data?: any): Promise<void>;
-declare function broadcast$2(event: string, data?: any): Promise<void>;
+declare function dispatch$1(extensionId: string, event: string, data?: any): Promise<SuccessResponse>;
+declare function broadcast$2(event: string, data?: any): Promise<SuccessResponse>;
 declare function getStats$1(): Promise<ExtensionStats>;
 export interface Manifest {
 	applicationId: string;
@@ -446,11 +456,11 @@ export interface ClipboardImage {
 declare function getFormat(): Promise<ClipboardFormat>;
 declare function readText(): Promise<string>;
 declare function readImage(format?: string): Promise<ClipboardImage | null>;
-declare function writeText(data: string): Promise<void>;
-declare function writeImage(image: ClipboardImage): Promise<void>;
+declare function writeText(data: string): Promise<SuccessResponse>;
+declare function writeImage(image: ClipboardImage): Promise<SuccessResponse>;
 declare function readHTML(): Promise<string>;
-declare function writeHTML(data: string): Promise<void>;
-declare function clear$1(): Promise<void>;
+declare function writeHTML(data: string): Promise<SuccessResponse>;
+declare function clear$1(): Promise<SuccessResponse>;
 interface Stats$1 {
 	size: number;
 	isFile: boolean;
@@ -458,12 +468,12 @@ interface Stats$1 {
 }
 declare function getFiles(): Promise<string[]>;
 declare function getStats$2(path: string): Promise<Stats$1>;
-declare function extractFile(path: string, destination: string): Promise<void>;
-declare function extractDirectory(path: string, destination: string): Promise<void>;
+declare function extractFile(path: string, destination: string): Promise<SuccessResponse>;
+declare function extractDirectory(path: string, destination: string): Promise<SuccessResponse>;
 declare function readFile$1(path: string): Promise<string>;
 declare function readBinaryFile$1(path: string): Promise<ArrayBuffer>;
-declare function mount(path: string, target: string): Promise<void>;
-declare function unmount(path: string): Promise<void>;
+declare function mount(path: string, target: string): Promise<SuccessResponse>;
+declare function unmount(path: string): Promise<SuccessResponse>;
 declare function getMounts(): Promise<Record<string, string>>;
 export interface NetHeaders {
 	[key: string]: string;
@@ -508,11 +518,6 @@ export interface InitOptions {
 	exportCustomMethods?: boolean;
 }
 export declare function init(options?: InitOptions): void;
-export type ErrorCode = "NE_FS_ACSFAIL" | "NE_FS_CHMDERR" | "NE_FS_CHWNERR" | "NE_FS_COPYERR" | "NE_FS_COPYFER" | "NE_FS_DIRCRER" | "NE_FS_FILOPER" | "NE_FS_FILRDER" | "NE_FS_FILRMER" | "NE_FS_FILWRER" | "NE_FS_MOVEERR" | "NE_FS_MOVEFER" | "NE_FS_NOPATHE" | "NE_FS_NOTADIR" | "NE_FS_NOWATID" | "NE_FS_REMVERR" | "NE_FS_RMDIRER" | "NE_FS_UNLCWAT" | "NE_FS_UNLSTPR" | "NE_FS_UNLTFOP" | "NE_FS_UNLTOUP" | "NE_OS_INVKNPT" | "NE_OS_INVMSGA" | "NE_OS_INVNOTA" | "NE_OS_TRAYIER" | "NE_OS_UNLTOUP" | "NE_OS_UNLTRAS" | "NE_OS_UNLTOUV" | "NE_ST_INVSTKY" | "NE_ST_NOSTDIR" | "NE_ST_NOSTKEX" | "NE_ST_STKEYRE" | "NE_ST_STKEYWE" | "NE_RT_APIPRME" | "NE_RT_INVTOKN" | "NE_RT_NATNTIM" | "NE_RT_NATPRME" | "NE_RT_NATRTER" | "NE_CL_NSEROFF" | "NE_EX_EXTNOTC" | "NE_UP_CUPDERR" | "NE_UP_CUPDMER" | "NE_UP_UPDINER" | "NE_UP_UPDNOUF" | "NE_CO_UNLTOMG" | "NE_CO_UNLTONI" | "NE_CO_UNLTOSC" | "NE_CO_UNLTOSK" | "NE_CO_UNLTODI" | "NE_WI_UNBSWSR" | "NE_RS_DIREXTF" | "NE_RS_FILEXTF" | "NE_RS_NOPATHE" | "NE_RS_TREEGER" | "NE_RS_UNBLDRE" | "NE_SR_MPINUSE" | "NE_SR_NOMTPTH" | "NE_SR_UNBPARS" | "NE_SR_UNBSEND" | "NE_NW_SSLCONN" | "NE_NW_SSLLOAD" | "NE_NW_SSLVERI" | "NE_NW_SSLHOST" | "NE_NW_HTTPERR" | "NE_CF_UNBLDCF" | "NE_CF_UNBLWCF" | "NE_CF_UNBPRCF" | "NE_CF_UNSUPMD";
-interface Error$1 {
-	code: ErrorCode;
-	message: string;
-}
 declare global {
 	interface Window {
 		/** Mode of the application: window, browser, cloud, or chrome */
