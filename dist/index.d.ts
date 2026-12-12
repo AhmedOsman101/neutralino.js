@@ -119,7 +119,7 @@ interface Permissions$1 {
 	othersExec: boolean;
 }
 export type PermissionsMode = "ADD" | "REPLACE" | "REMOVE";
-export type ErrorCode = "NE_FS_ACSFAIL" | "NE_FS_CHMDERR" | "NE_FS_CHWNERR" | "NE_FS_COPYERR" | "NE_FS_COPYFER" | "NE_FS_DIRCRER" | "NE_FS_FILOPER" | "NE_FS_FILRDER" | "NE_FS_FILRMER" | "NE_FS_FILWRER" | "NE_FS_MOVEERR" | "NE_FS_MOVEFER" | "NE_FS_NOPATHE" | "NE_FS_NOTADIR" | "NE_FS_NOWATID" | "NE_FS_REMVERR" | "NE_FS_RMDIRER" | "NE_FS_UNLCWAT" | "NE_FS_UNLSTPR" | "NE_FS_UNLTFOP" | "NE_FS_UNLTOUP" | "NE_OS_INVKNPT" | "NE_OS_INVMSGA" | "NE_OS_INVNOTA" | "NE_OS_TRAYIER" | "NE_OS_UNLTOUP" | "NE_OS_UNLTRAS" | "NE_OS_UNLTOUV" | "NE_ST_INVSTKY" | "NE_ST_NOSTDIR" | "NE_ST_NOSTKEX" | "NE_ST_STKEYRE" | "NE_ST_STKEYWE" | "NE_RT_APIPRME" | "NE_RT_INVTOKN" | "NE_RT_NATNTIM" | "NE_RT_NATPRME" | "NE_RT_NATRTER" | "NE_CL_NSEROFF" | "NE_EX_EXTNOTC" | "NE_UP_CUPDERR" | "NE_UP_CUPDMER" | "NE_UP_UPDINER" | "NE_UP_UPDNOUF" | "NE_CO_UNLTOMG" | "NE_CO_UNLTONI" | "NE_CO_UNLTOSC" | "NE_CO_UNLTOSK" | "NE_CO_UNLTODI" | "NE_WI_UNBSWSR" | "NE_RS_DIREXTF" | "NE_RS_FILEXTF" | "NE_RS_NOPATHE" | "NE_RS_TREEGER" | "NE_RS_UNBLDRE" | "NE_SR_MPINUSE" | "NE_SR_NOMTPTH" | "NE_SR_UNBPARS" | "NE_SR_UNBSEND" | "NE_NW_SSLCONN" | "NE_NW_SSLLOAD" | "NE_NW_SSLVERI" | "NE_NW_SSLHOST" | "NE_NW_HTTPERR" | "NE_CF_UNBLDCF" | "NE_CF_UNBLWCF" | "NE_CF_UNBPRCF" | "NE_CF_UNSUPMD";
+export type ErrorCode = "NE_FS_ACSFAIL" | "NE_FS_CHMDERR" | "NE_FS_CHWNERR" | "NE_FS_COPYERR" | "NE_FS_COPYFER" | "NE_FS_DIRCRER" | "NE_FS_FILOPER" | "NE_FS_FILRDER" | "NE_FS_FILRMER" | "NE_FS_FILWRER" | "NE_FS_MOVEERR" | "NE_FS_MOVEFER" | "NE_FS_NOPATHE" | "NE_FS_NOTADIR" | "NE_FS_NOWATID" | "NE_FS_REMVERR" | "NE_FS_RMDIRER" | "NE_FS_SCOPERR" | "NE_FS_UNLCWAT" | "NE_FS_UNLSTPR" | "NE_FS_UNLTFOP" | "NE_FS_UNLTOUP" | "NE_OS_CMDNALW" | "NE_OS_INVKNPT" | "NE_OS_INVMSGA" | "NE_OS_INVNOTA" | "NE_OS_TRAYIER" | "NE_OS_UNLTOUP" | "NE_OS_UNLTRAS" | "NE_OS_UNLTOUV" | "NE_ST_INVSTKY" | "NE_ST_NOSTDIR" | "NE_ST_NOSTKEX" | "NE_ST_STKEYRE" | "NE_ST_STKEYWE" | "NE_RT_APIPRME" | "NE_RT_INVTOKN" | "NE_RT_NATNTIM" | "NE_RT_NATPRME" | "NE_RT_NATRTER" | "NE_CL_NSEROFF" | "NE_EX_EXTNOTC" | "NE_UP_CUPDERR" | "NE_UP_CUPDMER" | "NE_UP_UPDINER" | "NE_UP_UPDNOUF" | "NE_CO_UNLTOMG" | "NE_CO_UNLTONI" | "NE_CO_UNLTOSC" | "NE_CO_UNLTOSK" | "NE_CO_UNLTODI" | "NE_WI_UNBSWSR" | "NE_RS_DIREXTF" | "NE_RS_FILEXTF" | "NE_RS_NOPATHE" | "NE_RS_TREEGER" | "NE_RS_UNBLDRE" | "NE_SR_MPINUSE" | "NE_SR_NOMTPTH" | "NE_SR_UNBPARS" | "NE_SR_UNBSEND" | "NE_NW_SSLCONN" | "NE_NW_SSLLOAD" | "NE_NW_SSLVERI" | "NE_NW_SSLHOST" | "NE_NW_HTTPERR" | "NE_CF_UNBLDCF" | "NE_CF_UNBLWCF" | "NE_CF_UNBPRCF" | "NE_CF_UNSUPMD";
 interface Error$1 {
 	code: ErrorCode;
 	message: string;
@@ -142,6 +142,7 @@ declare function createWatcher(path: string): Promise<number>;
 declare function removeWatcher(id: number): Promise<number>;
 declare function getWatchers(): Promise<Watcher[]>;
 declare function updateOpenedFile(id: number, event: string, data?: any): Promise<SuccessResponse>;
+declare function getOpenedFiles(): Promise<number[]>;
 declare function getOpenedFileInfo(id: number): Promise<OpenedFile>;
 declare function readDirectory(path: string, options?: DirectoryReaderOptions): Promise<DirectoryEntry[]>;
 declare function copy(source: string, destination: string, options?: CopyOptions): Promise<SuccessResponse>;
@@ -306,7 +307,7 @@ declare function getArch(): Promise<string>;
 declare function getKernelInfo(): Promise<KernelInfo>;
 declare function getOSInfo(): Promise<OSInfo>;
 declare function getCPUInfo(): Promise<CPUInfo>;
-declare function getGPUInfo(): Promise<GPUInfo[]>;
+declare function getGPUs(): Promise<GPUInfo[]>;
 declare function getDisplays(): Promise<Display[]>;
 declare function getDisks(): Promise<Disk[]>;
 declare function getHostname(): Promise<string>;
@@ -590,13 +591,13 @@ declare namespace custom {
 	export { getMethods };
 }
 declare namespace filesystem {
-	export { access, appendBinaryFile, appendFile, chmod, chown, copy, createDirectory, createWatcher, getAbsolutePath, getJoinedPath, getNormalizedPath, getOpenedFileInfo, getPathParts, getPermissions, getRelativePath, getStats, getUnnormalizedPath, getWatchers, move, openFile, readBinaryFile, readDirectory, readFile, remove, removeWatcher, setPermissions, updateOpenedFile, writeBinaryFile, writeFile };
+	export { access, appendBinaryFile, appendFile, chmod, chown, copy, createDirectory, createWatcher, getAbsolutePath, getJoinedPath, getNormalizedPath, getOpenedFileInfo, getOpenedFiles, getPathParts, getPermissions, getRelativePath, getStats, getUnnormalizedPath, getWatchers, move, openFile, readBinaryFile, readDirectory, readFile, remove, removeWatcher, setPermissions, updateOpenedFile, writeBinaryFile, writeFile };
 }
 declare namespace os {
 	export { execCommand, getEnv, getEnvs, getLocaleInfo, getPath, getSpawnedProcesses, open$1 as open, setEnv, setTray, showFolderDialog, showMessageBox, showNotification, showOpenDialog, showSaveDialog, spawnProcess, trashItem, updateSpawnedProcess };
 }
 declare namespace computer {
-	export { getArch, getCPUInfo, getDisks, getDisplays, getGPUInfo, getHostname, getKernelInfo, getMachineId, getMemoryInfo, getMousePosition, getNetworkInterfaces, getOSInfo, sendKey, setMouseGrabbing, setMousePosition };
+	export { getArch, getCPUInfo, getDisks, getDisplays, getGPUs, getHostname, getKernelInfo, getMachineId, getMemoryInfo, getMousePosition, getNetworkInterfaces, getOSInfo, sendKey, setMouseGrabbing, setMousePosition };
 }
 declare namespace storage {
 	export { clear, getData, getKeys, removeData, setData };
